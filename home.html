@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Real Estate - Find Your Perfect Home</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': '#FF4530',
+                        'brand-dark': '#0B0F19',
+                        'brand-gray': '#666666',
+                        'light-gray': '#F5F5F5',
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                        'floating': '0 10px 40px -10px rgba(0, 0, 0, 0.1)',
+                        'glow': '0 0 20px rgba(255, 69, 48, 0.3)',
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .circular-text-container {
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Custom curve shape */
+        .custom-curve {
+            position: absolute;
+            bottom: -1px;
+            /* Prevent implementation gap */
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            z-index: 10;
+        }
+
+        .custom-curve svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 120px;
+        }
+
+        .custom-curve .shape-fill {
+            fill: #Fdfdfd;
+            /* Match the background of the next section */
+        }
+
+        .animate-spin-slow {
+            animation: spin 8s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-wiggle {
+            animation: wiggle 3s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+
+            0%,
+            100% {
+                transform: rotate(-5deg);
+            }
+
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-white text-brand-dark font-sans overflow-x-hidden">
+
+    <!-- Top Bar -->
+    <div class="bg-[#Fdfdfd] border-b border-gray-100 py-3 text-xs text-brand-gray hidden lg:block">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-6">
+                <a href="mailto:infomail@example.com"
+                    class="flex items-center gap-2 hover:text-brand-red transition-colors group">
+                    <i class="fa-regular fa-envelope text-brand-red group-hover:scale-110 transition-transform"></i>
+                    <span class="font-medium text-gray-500">infomaliexample@mail.com</span>
+                </a>
+                <div class="w-px h-3 bg-gray-300"></div>
+                <a href="tel:+00123456789" class="flex items-center gap-2 hover:text-brand-red transition-colors group">
+                    <i class="fa-solid fa-phone text-brand-red group-hover:scale-110 transition-transform"></i>
+                    <span class="font-medium text-gray-500">+00 (123) 456 789 00</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2 cursor-pointer hover:text-brand-red transition-colors">
+                    <i class="fa-regular fa-user text-brand-red"></i>
+                    <span class="font-bold text-gray-700">Login</span>
+                    <span class="mx-1 text-gray-400 text-[10px]">OR</span>
+                    <span class="font-bold text-gray-700">Register</span>
+                </div>
+                <div class="w-px h-3 bg-gray-300"></div>
+                <div class="flex items-center gap-1 cursor-pointer hover:text-brand-red transition-colors">
+                    <img src="https://flagcdn.com/w20/gb.png" alt="English" class="w-4 h-auto rounded-[2px] shadow-sm">
+                    <span class="font-bold text-gray-700 ml-1">Language</span>
+                    <i class="fa-solid fa-chevron-down text-[10px] ml-0.5 text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white py-[18px] sticky top-0 z-50 shadow-sm/50 transition-all duration-300">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-9 h-9 flex flex-col justify-end pb-0.5">
+                    <svg width="36" height="36" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 30V12M12 30V8M18 30V4M24 30V15" stroke="#0B0F19" stroke-width="2.5"
+                            stroke-linecap="round" />
+                        <path d="M4 30H28" stroke="#0B0F19" stroke-width="2.5" stroke-linecap="round" />
+                        <path d="M4 12C4 12 12 5 24 12" stroke="#FF4530" stroke-width="2.5" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-[22px] font-extrabold tracking-tight text-brand-dark leading-none">ELITE</h1>
+                    <p class="text-[9px] text-gray-500 uppercase tracking-widest font-semibold ml-0.5">Real Estate
+                        Solution</p>
+                </div>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="hidden xl:flex items-center gap-9 text-[15px] font-bold text-gray-700">
+                <div class="flex items-center gap-1.5 cursor-pointer hover:text-brand-red transition-colors group">
+                    <span>Home</span>
+                    <i
+                        class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform duration-300 text-gray-400"></i>
+                </div>
+                <div class="flex items-center gap-1.5 cursor-pointer hover:text-brand-red transition-colors group">
+                    <span>Properties</span>
+                    <i
+                        class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform duration-300 text-gray-400"></i>
+                </div>
+                <div class="flex items-center gap-1.5 cursor-pointer hover:text-brand-red transition-colors group">
+                    <span>Agents</span>
+                    <i
+                        class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform duration-300 text-gray-400"></i>
+                </div>
+                <div class="flex items-center gap-1.5 cursor-pointer hover:text-brand-red transition-colors group">
+                    <span>Pages</span>
+                    <i
+                        class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform duration-300 text-gray-400"></i>
+                </div>
+                <div class="flex items-center gap-1.5 cursor-pointer hover:text-brand-red transition-colors group">
+                    <span>Blogs</span>
+                    <i
+                        class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform duration-300 text-gray-400"></i>
+                </div>
+                <div class="flex items-center gap-1.5 cursor-pointer hover:text-brand-red transition-colors group">
+                    <span>Contact</span>
+                    <i
+                        class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform duration-300 text-gray-400"></i>
+                </div>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+                <a href="#"
+                    class="hidden sm:flex items-center gap-2.5 bg-[#0B0F19] text-white px-7 py-3 rounded-full text-sm font-bold hover:bg-brand-red transition-all duration-300 shadow-lg shadow-black/10 hover:shadow-brand-red/20">
+                    <i class="fa-regular fa-building"></i>
+                    <span>Add Listing</span>
+                </a>
+                <button
+                    class="w-11 h-11 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 hover:border-brand-red hover:text-brand-red transition-all duration-300 bg-white">
+                    <i class="fa-solid fa-bars-staggered text-gray-800 text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[80vh] h-auto lg:h-[900px] flex items-start lg:items-center justify-center overflow-hidden pb-44 lg:pb-20 pt-20 lg:pt-0">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 bg-hero-pattern bg-cover bg-center bg-no-repeat transform scale-105"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/30"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 container mx-auto px-6 h-full flex flex-col items-center pt-0 lg:pt-24">
+
+            <!-- Rotating Badge -->
+            <div
+                class="relative w-40 h-40 mb-2 flex items-center justify-center hover:scale-105 transition-transform duration-500 cursor-pointer">
+                <!-- Text Circle -->
+                <div class="absolute inset-0 circular-text-container">
+                    <svg viewBox="0 0 100 100" width="100" height="100" class="w-full h-full overflow-visible">
+                        <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
+                            fill="transparent" />
+                        <text fill="white">
+                            <textPath href="#circlePath" startOffset="50%" text-anchor="middle"
+                                class="text-[11px] font-bold uppercase tracking-[0.2em] fill-white opacity-90">
+                                • Elite Real Estate Home • Real Estate
+                            </textPath>
+                        </text>
+                    </svg>
+                </div>
+                <!-- Play Button -->
+                <button
+                    class="w-12 h-12 bg-transparent rounded-full flex items-center justify-center group relative z-20">
+                    <div class="absolute inset-0 bg-brand-red rounded-full opacity-90 shadow-glow"></div>
+                    <i class="fa-solid fa-play text-white text-xs relative z-10 ml-0.5"></i>
+                </button>
+                <!-- Dotted Circle -->
+                <div class="absolute inset-0 border border-dashed border-white/30 rounded-full scale-75"></div>
+            </div>
+
+            <!-- Main Heading -->
+            <h2
+                class="text-5xl md:text-[68px] font-bold text-white text-center leading-[1.1] mb-12 max-w-5xl mx-auto tracking-tight drop-shadow-lg">
+                Find Your <span class="text-brand-red">Perfect Home</span> <br>
+                For Spending Life
+            </h2>
+
+            <!-- Search Bar Container -->
+            <div class="w-full max-w-[1000px] relative z-20">
+                <!-- Main Search Bar (Desktop) -->
+                <div
+                    class="hidden md:flex bg-white rounded-full p-2.5 flex-col md:flex-row shadow-2xl items-center gap-2 md:gap-0">
+
+                    <!-- Property Type -->
+                    <div class="relative flex-1 px-4 md:border-r border-gray-100 w-full md:w-auto">
+                        <div class="flex flex-col py-2 cursor-pointer group">
+                            <span
+                                class="text-xs font-bold text-brand-dark mb-0.5 flex items-center gap-1 group-hover:text-brand-red transition-colors">
+                                Property Type
+                            </span>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-400 font-medium">Select Type</span>
+                                <i class="fa-solid fa-caret-down text-gray-300 text-xs text-brand-red"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="relative flex-1 px-4 md:border-r border-gray-100 w-full md:w-auto">
+                        <div class="flex flex-col py-2 group">
+                            <span
+                                class="text-xs font-bold text-brand-dark mb-0.5 flex items-center gap-1 group-hover:text-brand-red transition-colors">
+                                Location
+                            </span>
+                            <div class="flex items-center justify-between">
+                                <input type="text" placeholder="Find a location"
+                                    class="text-sm text-gray-600 placeholder-gray-400 font-medium w-full outline-none bg-transparent">
+                                <i class="fa-solid fa-location-dot text-gray-300 text-xs text-brand-red"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Keyword -->
+                    <div class="relative flex-1 px-4 md:border-r border-gray-100 w-full md:w-auto">
+                        <div class="flex flex-col py-2 group">
+                            <span
+                                class="text-xs font-bold text-brand-dark mb-0.5 flex items-center gap-1 group-hover:text-brand-red transition-colors">
+                                Keyword
+                            </span>
+                            <div class="flex items-center justify-between">
+                                <input type="text" placeholder="Looking For?"
+                                    class="text-sm text-gray-600 placeholder-gray-400 font-medium w-full outline-none bg-transparent">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced -->
+                    <div
+                        class="relative px-6 flex items-center justify-center cursor-pointer group w-full md:w-auto py-3 md:py-0 border-t md:border-t-0 border-gray-100 md:border-none">
+                        <span
+                            class="text-sm font-bold text-brand-dark group-hover:text-brand-red transition-colors flex items-center gap-2">
+                            Advanced <i class="fa-solid fa-sliders text-xs"></i>
+                        </span>
+                    </div>
+
+                    <!-- Search Button -->
+                    <button
+                        class="bg-brand-red hover:bg-orange-600 text-white font-bold text-sm px-8 py-4 rounded-full transition-all duration-300 flex items-center gap-2 shadow-lg shadow-brand-red/30 w-full md:w-auto justify-center hover:scale-105 active:scale-95">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </button>
+                    </button>
+                </div>
+
+                <!-- Mobile Search Bar -->
+                <div class="flex md:hidden bg-white rounded-full p-2 shadow-2xl items-center w-full relative z-30">
+                     <i class="fa-solid fa-magnifying-glass text-gray-400 ml-4"></i>
+                     <input type="text" placeholder="Search Property..." class="flex-1 px-4 py-3 outline-none text-brand-dark font-bold placeholder-gray-400 bg-transparent">
+                     <button class="bg-brand-red text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg shadow-brand-red/30 shrink-0">
+                        <i class="fa-solid fa-arrow-right"></i>
+                     </button>
+                </div>
+
+                <!-- Floating Filter Pills -->
+                <div class="flex flex-wrap justify-center gap-3 mt-8">
+                    <button
+                        class="flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/10 text-white px-5 py-2.5 rounded-full hover:bg-brand-red hover:border-brand-red transition-all duration-300 group">
+                        <i class="fa-regular fa-building text-brand-red group-hover:text-white transition-colors"></i>
+                        <span class="text-sm font-bold">Penthouse</span>
+                    </button>
+                    <button
+                        class="flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/10 text-white px-5 py-2.5 rounded-full hover:bg-brand-red hover:border-brand-red transition-all duration-300 group">
+                        <i
+                            class="fa-solid fa-house-chimney text-brand-red group-hover:text-white transition-colors"></i>
+                        <span class="text-sm font-bold">Townhouse</span>
+                    </button>
+                    <button
+                        class="flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/10 text-white px-5 py-2.5 rounded-full hover:bg-brand-red hover:border-brand-red transition-all duration-300 group">
+                        <i class="fa-solid fa-tree text-brand-red group-hover:text-white transition-colors"></i>
+                        <span class="text-sm font-bold">Villa</span>
+                    </button>
+                    <button
+                        class="flex items-center gap-2 bg-black/40 backdrop-blur-md border border-white/10 text-white px-5 py-2.5 rounded-full hover:bg-brand-red hover:border-brand-red transition-all duration-300 group">
+                        <i class="fa-solid fa-city text-brand-red group-hover:text-white transition-colors"></i>
+                        <span class="text-sm font-bold">Apartments</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div
+                class="absolute bottom-32 flex flex-col items-center gap-2 text-white animate-bounce opacity-80 z-20 cursor-pointer hover:opacity-100 hidden md:flex">
+                <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center p-1">
+                    <div class="w-1 h-2 bg-white rounded-full"></div>
+                </div>
+                <span class="text-[10px] uppercase tracking-widest font-medium">Scroll</span>
+            </div>
+
+        </div>
+
+        <!-- Bottom Curve Divider (Concave Top Edge / Valley) -->
+        <div class="custom-curve z-10 w-full">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"
+                preserveAspectRatio="none">
+                <!-- 
+                    Path explanation:
+                    M0,0 -> Start top left (should be top of the curve)
+                    Wait, if I want a Concave Valley (U shape) for the white shape,
+                    Then the white shape starts at y=0 (or high), comes down, goes up.
+                    Actually, the SVG coordinate system: (0,0) is top-left.
+                    If the SVG is at the bottom of the hero, and fills with white.
+                    A path describing the white area:
+                    M0,topY C... 1440,topY V320 H0 Z.
+                    Let's say SVG height is 120px.
+                    White starts at M0,0 (top of SVG area, touching image).
+                    Then curves DOWN to M720,100 (valley).
+                    Then UP to M1440,0.
+                    Then closes with bottom edge (1440,120 -> 0,120).
+                    This creates a white shape with a DIP at the top.
+                    So the IMAGE (behind) is revealed through the dip?
+                    NO. The White shape covers the image.
+                    If the White shape has a DIP, then more Image is shown in the middle.
+                    This matches the "Smile" (Convex) bottom of the image.
+                    Correct.
+                 -->
+                <path fill="#Fdfdfd" fill-opacity="1" d="M0,0 Q720,160 1440,0 V320 H0 Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-16 lg:py-24 bg-[#Fdfdfd] relative overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 left-10 text-4xl text-brand-dark animate-spin-slow opacity-80 hidden lg:block">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+        </div>
+        <div class="absolute top-40 right-10 hidden lg:block animate-wiggle">
+            <svg width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="#FF4530" stroke-width="8"
+                stroke-linecap="round">
+                <path d="M10 10 Q 30 40 50 10 T 90 10" />
+                <path d="M10 40 Q 30 70 50 40 T 90 40" transform="translate(0, 20)" />
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 mb-3">
+                    <span class="h-0.5 w-6 bg-brand-red rounded-full"></span>
+                    <span class="text-brand-red font-bold uppercase tracking-widest text-xs">Categories</span>
+                    <span class="h-0.5 w-6 bg-brand-red rounded-full"></span>
+                </div>
+                <h2 class="text-4xl md:text-[42px] font-extrabold text-brand-dark tracking-tight">Choose Your Property
+                    Type</h2>
+            </div>
+
+            <!-- Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 justify-center">
+
+                <!-- Card 1: Apartment -->
+                <div
+                    class="group bg-white rounded-[30px] p-6 text-center shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 cursor-pointer border border-transparent hover:border-gray-100 flex flex-col items-center">
+                    <div
+                        class="w-20 h-20 rounded-full bg-[#FFF5F3] text-brand-dark flex items-center justify-center text-3xl mb-4 group-hover:bg-brand-red group-hover:text-white transition-all duration-300 shadow-sm relative overflow-hidden">
+                        <i class="fa-regular fa-building relative z-10"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-1">Apartment</h3>
+                    <p class="text-sm text-gray-500 font-medium">12 Property</p>
+                </div>
+
+                <!-- Card 2: House (Active Design) -->
+                <div
+                    class="group bg-white rounded-[30px] p-6 text-center shadow-2xl shadow-brand-red/10 transform -translate-y-2 transition-all duration-300 cursor-pointer border-b-4 border-brand-red flex flex-col items-center relative z-10">
+                    <div
+                        class="w-24 h-24 rounded-full bg-brand-red text-white flex items-center justify-center text-4xl mb-4 shadow-xl shadow-brand-red/30 -mt-12 border-[6px] border-white">
+                        <i class="fa-solid fa-house-chimney"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-1">House</h3>
+                    <p class="text-sm text-gray-500 font-medium">5 Property</p>
+                </div>
+
+                <!-- Card 3: Land/Plot -->
+                <div
+                    class="group bg-white rounded-[30px] p-6 text-center shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 cursor-pointer border border-transparent hover:border-gray-100 flex flex-col items-center">
+                    <div
+                        class="w-20 h-20 rounded-full bg-[#FFF5F3] text-brand-dark flex items-center justify-center text-3xl mb-4 group-hover:bg-brand-red group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fa-solid fa-signs-post relative z-10"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-1">Land/Plot</h3>
+                    <p class="text-sm text-gray-500 font-medium">8 Property</p>
+                </div>
+
+                <!-- Card 4: Townhouse -->
+                <div
+                    class="group bg-white rounded-[30px] p-6 text-center shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 cursor-pointer border border-transparent hover:border-gray-100 flex flex-col items-center">
+                    <div
+                        class="w-20 h-20 rounded-full bg-[#FFF5F3] text-brand-dark flex items-center justify-center text-3xl mb-4 group-hover:bg-brand-red group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fa-solid fa-city relative z-10"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-1">Townhouse</h3>
+                    <p class="text-sm text-gray-500 font-medium">3 Property</p>
+                </div>
+
+                <!-- Card 5: Penthouse -->
+                <div
+                    class="group bg-white rounded-[30px] p-6 text-center shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 cursor-pointer border border-transparent hover:border-gray-100 flex flex-col items-center">
+                    <div
+                        class="w-20 h-20 rounded-full bg-[#FFF5F3] text-brand-dark flex items-center justify-center text-3xl mb-4 group-hover:bg-brand-red group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fa-solid fa-hotel relative z-10"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-1">Penthouse</h3>
+                    <p class="text-sm text-gray-500 font-medium">1 Property</p>
+                </div>
+
+                <!-- Card 6: Cottage -->
+                <div
+                    class="group bg-white rounded-[30px] p-6 text-center shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 cursor-pointer border border-transparent hover:border-gray-100 flex flex-col items-center">
+                    <div
+                        class="w-20 h-20 rounded-full bg-[#FFF5F3] text-brand-dark flex items-center justify-center text-3xl mb-4 group-hover:bg-brand-red group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fa-solid fa-warehouse relative z-10"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-1">Cottage</h3>
+                    <p class="text-sm text-gray-500 font-medium">7 Property</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-16 lg:py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+
+                <!-- Left: Image Collage -->
+                <div class="flex-1 w-full relative">
+                    <!-- 
+                        Grid Layout for Collage:
+                        We need a main large image, and 2 smaller ones on the left.
+                        Let's use a 12-column grid.
+                     -->
+                    <div class="relative h-[400px] lg:h-[600px] w-full max-w-[600px] mx-auto lg:mx-0">
+
+                        <!-- Red Star Decoration (Far Left) -->
+                        <div
+                            class="absolute top-[60%] -left-12 text-brand-red text-6xl animate-spin-slow z-0 hidden xl:block">
+                            <i class="fa-solid fa-asterisk"></i>
+                        </div>
+
+                        <!-- 1. Top Left (Small House) -->
+                        <div
+                            class="absolute top-0 left-0 w-[45%] h-[35%] rounded-[30px] overflow-hidden shadow-xl z-20 border-4 border-white">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Small House" class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- 2. Main Large Vertical (Pool House) - Centered/Right -->
+                        <div
+                            class="absolute top-0 right-0 w-[60%] h-[85%] rounded-[30px] overflow-hidden shadow-2xl z-10">
+                            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                alt="Luxury Pool House" class="w-full h-full object-cover">
+
+                            <!-- Rotating Badge Overlay on Image -->
+                            <div
+                                class="absolute top-10 right-8 w-16 h-16 md:w-24 md:h-24 bg-white rounded-full flex items-center justify-center shadow-lg">
+                                <div class="absolute inset-0 circular-text-container">
+                                    <svg viewBox="0 0 100 100" width="100" height="100" class="w-full h-full p-2">
+                                        <path id="circlePath2"
+                                            d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
+                                            fill="transparent" />
+                                        <text fill="#0B0F19">
+                                            <textPath href="#circlePath2" startOffset="50%" text-anchor="middle"
+                                                class="text-[12px] font-bold uppercase tracking-[0.1em]">
+                                                • Elite Real Estate • Home
+                                            </textPath>
+                                        </text>
+                                    </svg>
+                                </div>
+                                <div class="text-brand-red text-2xl font-bold">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                        class="bg-brand-red text-white p-1 rounded-full">
+                                        <path d="M5 20V10M10 20V5M15 20V8M20 20V12" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Bottom Left (Grid House) -->
+                        <div
+                            class="absolute top-[40%] left-8 w-[40%] h-[30%] rounded-[30px] overflow-hidden shadow-xl z-30 border-4 border-white">
+                            <img src="https://images.unsplash.com/photo-1600596542815-2495db98dada?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Modern Home" class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- 4. Bottom Right (Modern) -->
+                        <div
+                            class="absolute bottom-0 right-[45%] w-[45%] h-[35%] rounded-[30px] overflow-hidden shadow-xl z-20 border-4 border-white">
+                            <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                                alt="Interior" class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- Grid lines decoration background -->
+                        <div class="absolute bottom-10 left-0 w-40 h-40 opacity-10 z-0">
+                            <svg width="100%" height="100%" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                                <path
+                                    d="M10 10H90M10 30H90M10 50H90M10 70H90M10 90H90 M10 10V90M30 10V90M50 10V90M70 10V90M90 10V90"
+                                    stroke-width="2" />
+                            </svg>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div class="flex-1 w-full">
+                    <div class="inline-flex items-center gap-2 mb-4">
+                        <span class="h-0.5 w-6 bg-brand-red rounded-full"></span>
+                        <span class="text-brand-red font-bold uppercase tracking-widest text-xs">About Elite</span>
+                        <span class="h-0.5 w-6 bg-brand-red rounded-full"></span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-brand-dark leading-[1.2] mb-6">
+                        Discover Our Luxury Property, <br>
+                        with Full Amenities
+                    </h2>
+                    <p class="text-gray-500 mb-10 max-w-lg leading-relaxed">
+                        Simply scan the QR code on the right with your phone's camera, then click the prompt to open the
+                        app download page.
+                    </p>
+
+                    <!-- Icon Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-y-10 gap-x-8 mb-10">
+                        <!-- Item 1 -->
+                        <div class="flex flex-col gap-3">
+                            <div
+                                class="w-12 h-12 bg-[#FFF5F3] rounded-full flex items-center justify-center text-brand-red text-xl mb-1">
+                                <i class="fa-regular fa-comments"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-brand-dark">Questions Answer</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed">Cras euismod massa sed lacus, quis porta
+                                libero consectetur.</p>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="flex flex-col gap-3">
+                            <div
+                                class="w-12 h-12 bg-[#FFF5F3] rounded-full flex items-center justify-center text-brand-red text-xl mb-1">
+                                <i class="fa-regular fa-thumbs-up"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-brand-dark">Clients Feedback</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed">Cras euismod massa sed lacus, quis porta
+                                libero consectetur.</p>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="flex flex-col gap-3">
+                            <div
+                                class="w-12 h-12 bg-[#FFF5F3] rounded-full flex items-center justify-center text-brand-red text-xl mb-1">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-brand-dark">Space Belongings</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed">Cras euismod massa sed lacus, quis porta
+                                libero consectetur.</p>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="flex flex-col gap-3">
+                            <div
+                                class="w-12 h-12 bg-[#FFF5F3] rounded-full flex items-center justify-center text-brand-red text-xl mb-1">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-brand-dark">Personal Liability</h4>
+                            <p class="text-sm text-gray-400 leading-relaxed">Cras euismod massa sed lacus, quis porta
+                                libero consectetur.</p>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center gap-8">
+                        <a href="#"
+                            class="bg-brand-dark text-white px-8 py-4 rounded-full font-bold shadow-lg hover:bg-brand-red transition-colors flex items-center gap-2">
+                            <span>Explore Properties</span>
+                        </a>
+
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-full bg-[#FFF5F3] flex items-center justify-center text-brand-red">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs text-gray-500 font-medium">Free Consulting</span>
+                                <span class="text-brand-dark font-bold">+00 (123) 456789 00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-16 lg:py-24 bg-[#FFFBF9] relative overflow-hidden">
+        <!-- Background Cityscape Line Art (Simulated with SVG) -->
+        <div class="absolute bottom-0 left-0 w-full opacity-5 pointer-events-none">
+            <svg viewBox="0 0 1440 300" fill="none" stroke="black" stroke-width="1">
+                <path d="M0 300L0 200H50V150H100V250H150V100H200V280H250V300" />
+                <path d="M250 300V180H300V220H350V120H400V280H450V300" />
+                <path d="M450 300V200H500V150H550V250H600V100H700V300" />
+                <path d="M700 300V180H750V220H800V120H900V280H950V300" />
+                <path d="M950 300V150H1000V200H1050V100H1150V300" />
+                <path d="M1150 300V220H1200V180H1250V140H1300V250H1350V300H1440" />
+            </svg>
+        </div>
+
+        <!-- Abstract Shape Top Right -->
+        <div class="absolute top-10 right-0 opacity-100">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="#0B0F19">
+                <path d="M50 0 C80 0 100 20 100 50 C100 80 80 100 50 100 C20 100 30 60 10 50 C-10 40 20 0 50 0 Z" />
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 mb-3">
+                    <span class="h-0.5 w-6 bg-brand-red rounded-full"></span>
+                    <span class="text-brand-red font-bold uppercase tracking-widest text-xs">What We Do</span>
+                    <span class="h-0.5 w-6 bg-brand-red rounded-full"></span>
+                </div>
+                <h2 class="text-4xl md:text-[42px] font-extrabold text-brand-dark tracking-tight">The Benefits For You
+                </h2>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Card 1 -->
+                <div
+                    class="bg-white rounded-[30px] p-10 flex flex-col items-start shadow-[0_10px_40px_-5px_rgba(0,0,0,0.03)] hover:shadow-xl transition-shadow relative overflow-hidden group">
+                    <!-- Background Number -->
+                    <span
+                        class="absolute top-4 right-6 text-6xl font-bold text-gray-100/50 group-hover:text-brand-red/5 transition-colors">01</span>
+
+                    <div
+                        class="w-16 h-16 rounded-full bg-[#FFF5F3] flex items-center justify-center text-brand-red text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-house-chimney-medical"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-4 group-hover:text-brand-red transition-colors">Find
+                        your perfect <br> new home</h3>
+                    <p class="text-sm text-gray-500 mb-8 leading-relaxed">Tantillus certe patrocinor video adipisci
+                        valeo carus. Subseco vestrum taedium.</p>
+                    <a href="#"
+                        class="w-full py-3 rounded-full border border-gray-200 text-center text-sm font-bold text-brand-dark hover:bg-brand-dark hover:text-white transition-colors relative z-10">Find
+                        a Home</a>
+                </div>
+
+                <!-- Card 2 (Active Style) -->
+                <div
+                    class="bg-white rounded-[30px] p-10 flex flex-col items-start shadow-[0_20px_50px_-5px_rgba(0,0,0,0.08)] transform md:-translate-y-4 relative overflow-hidden group">
+                    <!-- Background Number -->
+                    <span class="absolute top-4 right-6 text-6xl font-bold text-gray-100/50">02</span>
+
+                    <div
+                        class="w-16 h-16 rounded-full bg-[#FFF5F3] flex items-center justify-center text-brand-red text-2xl mb-6">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-4">You build wealth <br> effortlessly</h3>
+                    <p class="text-sm text-gray-500 mb-8 leading-relaxed">Tantillus certe patrocinor video adipisci
+                        valeo carus. Subseco vestrum taedium.</p>
+                    <a href="#"
+                        class="w-full py-3 rounded-full bg-brand-red text-center text-sm font-bold text-white shadow-lg shadow-brand-red/30 hover:bg-orange-600 transition-colors relative z-10">Sell
+                        a Home</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="bg-white rounded-[30px] p-10 flex flex-col items-start shadow-[0_10px_40px_-5px_rgba(0,0,0,0.03)] hover:shadow-xl transition-shadow relative overflow-hidden group">
+                    <!-- Background Number -->
+                    <span
+                        class="absolute top-4 right-6 text-6xl font-bold text-gray-100/50 group-hover:text-brand-red/5 transition-colors">03</span>
+
+                    <div
+                        class="w-16 h-16 rounded-full bg-[#FFF5F3] flex items-center justify-center text-brand-red text-2xl mb-6 group-hover:bg-brand-red group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-4 group-hover:text-brand-red transition-colors">You
+                        rent and love it <br> like your own</h3>
+                    <p class="text-sm text-gray-500 mb-8 leading-relaxed">Tantillus certe patrocinor video adipisci
+                        valeo carus. Subseco vestrum taedium.</p>
+                    <a href="#"
+                        class="w-full py-3 rounded-full border border-gray-200 text-center text-sm font-bold text-brand-dark hover:bg-brand-dark hover:text-white transition-colors relative z-10">Rent
+                        a Home</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Featured Properties Section -->
+    <section class="py-16 lg:py-24 bg-white">
+        <div class="container mx-auto px-6">
+
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row items-center justify-between mb-12 gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 mb-2">
+                        <span class="h-0.5 w-4 bg-brand-red rounded-full"></span>
+                        <span class="text-brand-red font-bold uppercase tracking-widest text-[10px]">Latest
+                            Properties</span>
+                        <span class="h-0.5 w-4 bg-brand-red rounded-full"></span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark">Featured Properties</h2>
+                </div>
+
+                <!-- Filter Tags -->
+                <div class="flex flex-wrap gap-2">
+                    <button
+                        class="px-5 py-2 rounded-lg bg-black text-white text-xs font-bold hover:bg-brand-red transition-colors shadow-lg shadow-black/20">View
+                        All</button>
+                    <button
+                        class="px-5 py-2 rounded-lg bg-white border border-gray-200 text-brand-dark text-xs font-bold hover:bg-gray-50 transition-colors">Apartment</button>
+                    <button
+                        class="px-5 py-2 rounded-lg bg-white border border-gray-200 text-brand-dark text-xs font-bold hover:bg-gray-50 transition-colors">Villa</button>
+                    <button
+                        class="px-5 py-2 rounded-lg bg-white border border-gray-200 text-brand-dark text-xs font-bold hover:bg-gray-50 transition-colors">Office</button>
+                    <button
+                        class="px-5 py-2 rounded-lg bg-white border border-gray-200 text-brand-dark text-xs font-bold hover:bg-gray-50 transition-colors">House</button>
+                    <button
+                        class="px-5 py-2 rounded-lg bg-white border border-gray-200 text-brand-dark text-xs font-bold hover:bg-gray-50 transition-colors">Farm</button>
+                </div>
+            </div>
+
+            <!-- Property Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Property Card 1 -->
+                <div
+                    class="bg-white border border-gray-100 rounded-2xl p-4 hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-60 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Property"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute top-3 left-3 bg-gray-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded">
+                            For Sale</div>
+                        <button
+                            class="absolute top-3 right-3 w-8 h-8 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white text-white hover:text-red-500 transition-colors">
+                            <i class="fa-regular fa-heart text-xs"></i>
+                        </button>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-red transition-colors">
+                        Charming Beach House</h3>
+                    <p class="text-xs text-gray-500 flex items-center gap-1 mb-4">
+                        <i class="fa-solid fa-location-dot text-brand-red"></i> 30581 Rohan Estates, New York
+                    </p>
+
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-3 mb-4">
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold">
+                            <i class="fa-solid fa-bed text-gray-400"></i> Bed 4
+                        </div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold">
+                            <i class="fa-solid fa-bath text-gray-400"></i> Bath 2
+                        </div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold">
+                            <i class="fa-solid fa-ruler-combined text-gray-400"></i> 1500 sqft
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-brand-dark">$179,800.00</span>
+                        <button
+                            class="px-4 py-1.5 rounded-lg border border-gray-200 text-[10px] font-bold text-brand-dark hover:bg-brand-dark hover:text-white transition-colors">View
+                            More</button>
+                    </div>
+                </div>
+
+                <!-- Property Card 2 -->
+                <div
+                    class="bg-white border border-gray-100 rounded-2xl p-4 hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-60 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Property"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute top-3 left-3 bg-gray-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded">
+                            For Rent</div>
+                        <button
+                            class="absolute top-3 right-3 w-8 h-8 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white text-white hover:text-red-500 transition-colors">
+                            <i class="fa-regular fa-heart text-xs"></i>
+                        </button>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-red transition-colors">
+                        Contemporary Loft</h3>
+                    <p class="text-xs text-gray-500 flex items-center gap-1 mb-4">
+                        <i class="fa-solid fa-location-dot text-brand-red"></i> 30581 Rohan Estates, New York
+                    </p>
+
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-3 mb-4">
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold">
+                            <i class="fa-solid fa-bed text-gray-400"></i> Bed 4
+                        </div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold">
+                            <i class="fa-solid fa-bath text-gray-400"></i> Bath 2
+                        </div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold">
+                            <i class="fa-solid fa-ruler-combined text-gray-400"></i> 1500 sqft
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-brand-dark">$335,800.00</span>
+                        <button
+                            class="px-4 py-1.5 rounded-lg border border-gray-200 text-[10px] font-bold text-brand-dark hover:bg-brand-dark hover:text-white transition-colors">View
+                            More</button>
+                    </div>
+                </div>
+
+                <!-- Property Card 3 (Highlighted) -->
+                <div
+                    class="bg-white border border-gray-100 rounded-2xl p-4 shadow-xl scale-[1.02] transition-all duration-300 group ring-1 ring-brand-red/10">
+                    <div class="relative h-60 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Property"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded">
+                            For Rent</div>
+
+                        <!-- Middle Action Buttons (Hover Effect Simulation) -->
+                        <div
+                            class="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20 backdrop-blur-[1px]">
+                            <button
+                                class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-brand-dark hover:bg-brand-red hover:text-white transition-colors shadow-lg"><i
+                                    class="fa-solid fa-arrow-left text-xs"></i></button>
+                            <button
+                                class="w-8 h-8 bg-brand-red rounded-full flex items-center justify-center text-white transition-colors shadow-lg"><i
+                                    class="fa-solid fa-bookmark text-xs"></i></button>
+                            <button
+                                class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-brand-dark hover:bg-brand-red hover:text-white transition-colors shadow-lg"><i
+                                    class="fa-solid fa-arrow-right text-xs"></i></button>
+                        </div>
+
+                        <button
+                            class="absolute top-3 right-3 w-8 h-8 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white text-white hover:text-red-500 transition-colors">
+                            <i class="fa-regular fa-heart text-xs"></i>
+                        </button>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-red transition-colors">Cozy
+                        Cottage</h3>
+                    <p class="text-xs text-gray-500 flex items-center gap-1 mb-4">
+                        <i class="fa-solid fa-location-dot text-brand-red"></i> 30581 Rohan Estates, New York
+                    </p>
+
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-3 mb-4">
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold">
+                            <i class="fa-solid fa-bed text-gray-400"></i> Bed 4
+                        </div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold">
+                            <i class="fa-solid fa-bath text-gray-400"></i> Bath 2
+                        </div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold">
+                            <i class="fa-solid fa-ruler-combined text-gray-400"></i> 1500 sqft
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-brand-dark">$250,800.00</span>
+                        <button
+                            class="px-5 py-1.5 rounded-lg bg-brand-red text-[10px] font-bold text-white shadow-lg shadow-brand-red/30 hover:bg-orange-600 transition-colors">View
+                            More</button>
+                    </div>
+                </div>
+
+                <!-- Property Card 4 -->
+                <div
+                    class="bg-white border border-gray-100 rounded-2xl p-4 hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-60 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Property"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute top-3 left-3 bg-gray-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded">
+                            For Rent</div>
+                        <button
+                            class="absolute top-3 right-3 w-8 h-8 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white text-white hover:text-red-500 transition-colors">
+                            <i class="fa-regular fa-heart text-xs"></i>
+                        </button>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-red transition-colors">
+                        Modern Beach House</h3>
+                    <p class="text-xs text-gray-500 flex items-center gap-1 mb-4">
+                        <i class="fa-solid fa-location-dot text-brand-red"></i> 30581 Rohan Estates, New York
+                    </p>
+
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-3 mb-4">
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold">
+                            <i class="fa-solid fa-bed text-gray-400"></i> Bed 4
+                        </div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold">
+                            <i class="fa-solid fa-bath text-gray-400"></i> Bath 2
+                        </div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold">
+                            <i class="fa-solid fa-ruler-combined text-gray-400"></i> 1500 sqft
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-brand-dark">$189,800.00</span>
+                        <button
+                            class="px-4 py-1.5 rounded-lg border border-gray-200 text-[10px] font-bold text-brand-dark hover:bg-brand-dark hover:text-white transition-colors">View
+                            More</button>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <!-- Property Card 5 -->
+                <div
+                    class="bg-white border border-gray-100 rounded-2xl p-4 hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-60 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Property"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute top-3 left-3 bg-gray-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded">
+                            For Rent</div>
+                        <button
+                            class="absolute top-3 right-3 w-8 h-8 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white text-white hover:text-red-500 transition-colors">
+                            <i class="fa-regular fa-heart text-xs"></i>
+                        </button>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-red transition-colors">Cozy
+                        Mountain Cabin</h3>
+                    <p class="text-xs text-gray-500 flex items-center gap-1 mb-4"><i
+                            class="fa-solid fa-location-dot text-brand-red"></i> 30581 Rohan Estates, New York</p>
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-3 mb-4">
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold"><i
+                                class="fa-solid fa-bed text-gray-400"></i> Bed 4</div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold"><i
+                                class="fa-solid fa-bath text-gray-400"></i> Bath 2</div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold"><i
+                                class="fa-solid fa-ruler-combined text-gray-400"></i> 1500 sqft</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-brand-dark">$179,800.00</span>
+                        <button
+                            class="px-4 py-1.5 rounded-lg border border-gray-200 text-[10px] font-bold text-brand-dark hover:bg-brand-dark hover:text-white transition-colors">View
+                            More</button>
+                    </div>
+                </div>
+
+                <!-- Property Card 6 -->
+                <div
+                    class="bg-white border border-gray-100 rounded-2xl p-4 hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-60 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Property"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded">
+                            For Sale</div>
+                        <button
+                            class="absolute top-3 right-3 w-8 h-8 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white text-white hover:text-red-500 transition-colors">
+                            <i class="fa-regular fa-heart text-xs"></i>
+                        </button>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-red transition-colors">
+                        Modern Apartment</h3>
+                    <p class="text-xs text-gray-500 flex items-center gap-1 mb-4"><i
+                            class="fa-solid fa-location-dot text-brand-red"></i> 85642 Lexington Street, Los Angeles</p>
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-3 mb-4">
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold"><i
+                                class="fa-solid fa-bed text-gray-400"></i> Bed 2</div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold"><i
+                                class="fa-solid fa-bath text-gray-400"></i> Bath 2</div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold"><i
+                                class="fa-solid fa-ruler-combined text-gray-400"></i> 1000 sqft</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-brand-dark">$350,000.00</span>
+                        <button
+                            class="px-4 py-1.5 rounded-lg border border-gray-200 text-[10px] font-bold text-brand-dark hover:bg-brand-dark hover:text-white transition-colors">View
+                            More</button>
+                    </div>
+                </div>
+
+                <!-- Property Card 7 -->
+                <div
+                    class="bg-white border border-gray-100 rounded-2xl p-4 hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-60 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Property"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute top-3 left-3 bg-gray-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded">
+                            For Sale</div>
+                        <button
+                            class="absolute top-3 right-3 w-8 h-8 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white text-white hover:text-red-500 transition-colors">
+                            <i class="fa-regular fa-heart text-xs"></i>
+                        </button>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-red transition-colors">
+                        Seaside Villa 5078</h3>
+                    <p class="text-xs text-gray-500 flex items-center gap-1 mb-4"><i
+                            class="fa-solid fa-location-dot text-brand-red"></i> 66326 Ocean Drive, Miami</p>
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-3 mb-4">
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold"><i
+                                class="fa-solid fa-bed text-gray-400"></i> Bed 5</div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold"><i
+                                class="fa-solid fa-bath text-gray-400"></i> Bath 4</div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold"><i
+                                class="fa-solid fa-ruler-combined text-gray-400"></i> 2000 sqft</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-brand-dark">$950,000.00</span>
+                        <button
+                            class="px-4 py-1.5 rounded-lg border border-gray-200 text-[10px] font-bold text-brand-dark hover:bg-brand-dark hover:text-white transition-colors">View
+                            More</button>
+                    </div>
+                </div>
+
+                <!-- Property Card 8 -->
+                <div
+                    class="bg-white border border-gray-100 rounded-2xl p-4 hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-60 rounded-xl overflow-hidden mb-4">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Property"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div
+                            class="absolute top-3 left-3 bg-gray-900/80 backdrop-blur-sm text-white text-[10px] font-bold px-2.5 py-1 rounded">
+                            For Sale</div>
+                        <button
+                            class="absolute top-3 right-3 w-8 h-8 bg-white/30 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white text-white hover:text-red-500 transition-colors">
+                            <i class="fa-regular fa-heart text-xs"></i>
+                        </button>
+                    </div>
+                    <h3 class="text-lg font-bold text-brand-dark mb-1 group-hover:text-brand-red transition-colors">
+                        Ranch Style Home</h3>
+                    <p class="text-xs text-gray-500 flex items-center gap-1 mb-4"><i
+                            class="fa-solid fa-location-dot text-brand-red"></i> 21345 Sunrise Lane, Texas</p>
+                    <div class="flex items-center justify-between border-t border-gray-100 pt-3 mb-4">
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold"><i
+                                class="fa-solid fa-bed text-gray-400"></i> Bed 3</div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold"><i
+                                class="fa-solid fa-bath text-gray-400"></i> Bath 2</div>
+                        <div class="w-px h-3 bg-gray-200"></div>
+                        <div class="flex items-center gap-1 text-xs text-brand-dark font-semibold"><i
+                                class="fa-solid fa-ruler-combined text-gray-400"></i> 2000 sqft</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-brand-dark">$250,000.00</span>
+                        <button
+                            class="px-4 py-1.5 rounded-lg border border-gray-200 text-[10px] font-bold text-brand-dark hover:bg-brand-dark hover:text-white transition-colors">View
+                            More</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Neighborhoods Section -->
+    <section class="py-16 lg:py-24 bg-[#FFFBF9]">
+        <!-- Decorative Squiggle -->
+        <div class="container mx-auto px-6 mb-8 relative">
+            <div class="absolute -top-16 left-0 text-5xl text-brand-dark -rotate-[30deg]">
+                <svg width="40" height="80" viewBox="0 0 20 50" fill="none" stroke="currentColor" stroke-width="4"
+                    stroke-linecap="round">
+                    <path d="M5 5 Q 15 15 5 25 T 5 45" />
+                </svg>
+            </div>
+
+            <div class="flex flex-col items-center justify-center text-center mb-12">
+                <div class="inline-flex items-center gap-2 mb-2">
+                    <span class="h-0.5 w-4 bg-brand-red rounded-full"></span>
+                    <span class="text-brand-red font-bold uppercase tracking-widest text-[10px]">Explore Cities</span>
+                    <span class="h-0.5 w-4 bg-brand-red rounded-full"></span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-dark mb-2">Explore The Neighborhoods</h2>
+                <p class="text-sm text-gray-500">Find your dream apartment with our listing</p>
+            </div>
+
+            <!-- Carousel Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 h-auto md:h-[800px] lg:h-[400px]">
+
+                <!-- Card 1 (Los Angeles) -->
+                <div class="relative rounded-[30px] overflow-hidden group cursor-pointer h-full shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b91d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Los Angeles"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+
+                    <!-- Left Arrow Button (Overlay) -->
+                    <button
+                        class="absolute top-1/2 -left-4 -translate-y-1/2 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-gray-100 transition-all z-20">
+                        <i class="fa-solid fa-arrow-left text-brand-dark text-sm"></i>
+                    </button>
+
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <p class="text-[10px] uppercase font-bold text-gray-300 mb-1">62 Properties</p>
+                        <h3 class="text-lg font-bold leading-tight">Los Angeles, New York</h3>
+                    </div>
+                </div>
+
+                <!-- Card 2 (Seoul) -->
+                <div class="relative rounded-[30px] overflow-hidden group cursor-pointer h-full shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1628624747186-a941c476b7ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Seoul"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+
+                    <div class="absolute bottom-6 left-6 text-white">
+                        <p class="text-[10px] uppercase font-bold text-gray-300 mb-1">24 Properties</p>
+                        <h3 class="text-lg font-bold leading-tight">Seoul, South Korea</h3>
+                    </div>
+                </div>
+
+                <!-- Card 3 (Cape Town - Expanded/Active) -->
+                <div
+                    class="md:col-span-2 relative rounded-[30px] overflow-hidden group cursor-pointer h-[400px] md:h-auto shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                        alt="Cape Town"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
+
+                    <!-- Bottom Bar -->
+                    <div
+                        class="absolute bottom-6 left-6 right-6 bg-white rounded-2xl p-4 flex items-center justify-between shadow-lg backdrop-blur-sm bg-white/95">
+                        <div>
+                            <p class="text-[10px] uppercase font-bold text-gray-500 mb-0.5">42 Properties</p>
+                            <h3 class="text-xl font-extrabold text-brand-dark">Cape Town, South Africa</h3>
+                        </div>
+                        <button
+                            class="w-10 h-10 border border-gray-200 rounded-full flex items-center justify-center hover:bg-brand-red hover:border-brand-red hover:text-white transition-all group-hover:bg-brand-red group-hover:border-brand-red group-hover:text-white">
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4 (Sydney - Partial/Cutoff simulation) -->
+                <!-- For this visual, stick to the grid. In a real carousel, this would be off-screen. 
+                       I will replicate the image visual where the 4th item is partially visible or just distinct.
+                       Based on the image, there is a 4th visible item on the right.
+                  -->
+            </div>
+
+            <!-- Navigation Arrows (If not on cards) -->
+            <!-- The reference shows arrows ON the items. The left arrow is on the first item. The right arrow is on the last item. -->
+            <!-- Adding a floating right arrow on the far right edge -->
+            <div
+                class="absolute top-1/2 -right-2 -translate-y-1/2 w-10 h-10 bg-brand-red rounded-full flex items-center justify-center shadow-lg hover:bg-orange-600 transition-all z-20 cursor-pointer text-white">
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 lg:py-24 bg-[#FFFBF9]">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <!-- Left Column: Content -->
+                <div class="w-full lg:w-5/12">
+                    <div class="sticky top-32">
+                        <div class="inline-flex items-center gap-2 mb-4">
+                            <span class="h-0.5 w-6 bg-brand-red rounded-full"></span>
+                            <span class="text-brand-red font-bold uppercase tracking-widest text-xs">FAQ</span>
+                            <span class="h-0.5 w-6 bg-brand-red rounded-full"></span>
+                        </div>
+                        <h2 class="text-4xl md:text-[42px] font-extrabold text-brand-dark leading-[1.2] mb-6">
+                            What would you like to<br>know about elite?
+                        </h2>
+                        <p class="text-gray-500 mb-8 leading-relaxed">
+                            Ancilla cogo cognomen absorbeo coerceo apto. Ago vulgaris absens decor. Valetudo urbs
+                            sollers. Ter tricesimus currus aro vilis suadeo ulterius aveho.
+                        </p>
+                        <a href="contact.html"
+                            class="inline-block bg-brand-red text-white px-8 py-4 rounded-full font-bold shadow-lg shadow-brand-red/30 hover:bg-orange-600 transition-colors">
+                            Free Consultation
+                        </a>
+
+                        <!-- Decorative Element -->
+                        <div class="mt-16 text-brand-dark animate-spin-slow">
+                            <svg width="60" height="60" viewBox="0 0 50 50" fill="currentColor">
+                                <path
+                                    d="M25,0 L32,18 L50,25 L32,32 L25,50 L18,32 L0,25 L18,18 Z M25,10 L28,20 L38,25 L28,30 L25,40 L22,30 L12,25 L22,20 Z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Accordion -->
+                <div class="w-full lg:w-7/12 flex flex-col gap-4">
+                    <!-- Item 1 (Active) -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group">
+                        <button
+                            class="w-full px-8 py-6 flex items-center justify-between text-left focus:outline-none faq-btn"
+                            onclick="toggleAccordion(this)">
+                            <div class="flex items-start gap-4">
+                                <span class="text-lg font-bold text-brand-dark">1.</span>
+                                <span class="text-lg font-bold text-brand-dark">What is Elite real estate?</span>
+                            </div>
+                            <i class="fa-solid fa-minus text-brand-dark transition-transform duration-300"></i>
+                        </button>
+                        <div
+                            class="px-8 pb-6 pl-14 text-gray-500 leading-relaxed text-sm max-h-screen transition-all duration-300 overflow-hidden faq-content">
+                            Most Islamic centers offer charity programs, counseling, and financial assistance for those
+                            in
+                            need. Non-Muslims are welcome to visit mosques. They should dress modestly and remove their
+                            shoes upon entering. You can attend community events, volunteer at the mosque, join study
+                            circles, or participate in outreach programs.
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group">
+                        <button
+                            class="w-full px-8 py-6 flex items-center justify-between text-left focus:outline-none faq-btn"
+                            onclick="toggleAccordion(this)">
+                            <div class="flex items-start gap-4">
+                                <span class="text-lg font-bold text-brand-dark">2.</span>
+                                <span class="text-lg font-bold text-brand-dark">How to work elite all services?</span>
+                            </div>
+                            <i class="fa-solid fa-plus text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div
+                            class="px-8 pl-14 text-gray-500 leading-relaxed text-sm max-h-0 transition-all duration-300 overflow-hidden faq-content opacity-0">
+                            Elite services work by integrating top-tier real estate agents with cutting-edge technology
+                            to provide seamless property management, buying, and selling experiences.
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group">
+                        <button
+                            class="w-full px-8 py-6 flex items-center justify-between text-left focus:outline-none faq-btn"
+                            onclick="toggleAccordion(this)">
+                            <div class="flex items-start gap-4">
+                                <span class="text-lg font-bold text-brand-dark">3.</span>
+                                <span class="text-lg font-bold text-brand-dark">What resources are available for
+                                    interfaith dialogue?</span>
+                            </div>
+                            <i class="fa-solid fa-plus text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div
+                            class="px-8 pl-14 text-gray-500 leading-relaxed text-sm max-h-0 transition-all duration-300 overflow-hidden faq-content opacity-0">
+                            We provide community centers, online forums, and regularly scheduled events to foster
+                            understanding and cooperation between different faith communities.
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group">
+                        <button
+                            class="w-full px-8 py-6 flex items-center justify-between text-left focus:outline-none faq-btn"
+                            onclick="toggleAccordion(this)">
+                            <div class="flex items-start gap-4">
+                                <span class="text-lg font-bold text-brand-dark">4.</span>
+                                <span class="text-lg font-bold text-brand-dark">What programs are available for
+                                    developer?</span>
+                            </div>
+                            <i class="fa-solid fa-plus text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div
+                            class="px-8 pl-14 text-gray-500 leading-relaxed text-sm max-h-0 transition-all duration-300 overflow-hidden faq-content opacity-0">
+                            Developers can access our API documentation, join our developer program for early access to
+                            tools, and participate in our annual hackathons.
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden group">
+                        <button
+                            class="w-full px-8 py-6 flex items-center justify-between text-left focus:outline-none faq-btn"
+                            onclick="toggleAccordion(this)">
+                            <div class="flex items-start gap-4">
+                                <span class="text-lg font-bold text-brand-dark">5.</span>
+                                <span class="text-lg font-bold text-brand-dark">How can I contribute to the local real
+                                    estate?</span>
+                            </div>
+                            <i class="fa-solid fa-plus text-gray-400 transition-transform duration-300"></i>
+                        </button>
+                        <div
+                            class="px-8 pl-14 text-gray-500 leading-relaxed text-sm max-h-0 transition-all duration-300 overflow-hidden faq-content opacity-0">
+                            You can contribute by investing in local development projects, participating in community
+                            planning meetings, or listing your property with local agencies.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News Section -->
+    <section class="py-16 lg:py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row items-end justify-between mb-12 gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 mb-3">
+                        <span class="h-0.5 w-6 bg-brand-red rounded-full"></span>
+                        <span class="text-brand-red font-bold uppercase tracking-widest text-xs">Latest News</span>
+                        <span class="h-0.5 w-6 bg-brand-red rounded-full"></span>
+                    </div>
+                    <h2 class="text-4xl md:text-[42px] font-extrabold text-brand-dark tracking-tight">Helpful Real
+                        Estate Articles</h2>
+                </div>
+                <button
+                    class="px-8 py-3 rounded-full border border-gray-200 text-sm font-bold text-brand-dark hover:bg-brand-dark hover:text-white transition-colors">
+                    Explore All
+                </button>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Blog Card 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-[20px] mb-6">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Blog 1"
+                            class="w-full aspect-[4/3] object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+                        <div
+                            class="absolute bottom-0 left-0 bg-brand-red text-white px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-tr-xl">
+                            05 FEB
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-gray-500 font-medium mb-3">
+                        <span class="flex items-center gap-1.5 hover:text-brand-red transition-colors">
+                            <i class="fa-solid fa-user text-brand-red"></i> Michel
+                        </span>
+                        <span class="flex items-center gap-1.5 hover:text-brand-red transition-colors">
+                            <i class="fa-solid fa-comments text-brand-red"></i> No Comment
+                        </span>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-brand-dark mb-4 group-hover:text-brand-red transition-colors leading-snug">
+                        Building gains into housing stocks and how to trade the sector
+                    </h3>
+                    <button
+                        class="px-6 py-2.5 rounded-full border border-gray-200 text-xs font-bold text-brand-dark group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all">
+                        Read More
+                    </button>
+                </div>
+
+                <!-- Blog Card 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-[20px] mb-6">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Blog 2"
+                            class="w-full aspect-[4/3] object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+                        <div
+                            class="absolute bottom-0 left-0 bg-brand-red text-white px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-tr-xl">
+                            18 FEB
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-gray-500 font-medium mb-3">
+                        <span class="flex items-center gap-1.5 hover:text-brand-red transition-colors">
+                            <i class="fa-solid fa-user text-brand-red"></i> Robin Son
+                        </span>
+                        <span class="flex items-center gap-1.5 hover:text-brand-red transition-colors">
+                            <i class="fa-solid fa-comments text-brand-red"></i> No Comment
+                        </span>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-brand-dark mb-4 group-hover:text-brand-red transition-colors leading-snug">
+                        92% of millennial homebuyers say inflation has impacted their plans
+                    </h3>
+                    <button
+                        class="px-6 py-2.5 rounded-full border border-gray-200 text-xs font-bold text-brand-dark group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all">
+                        Read More
+                    </button>
+                </div>
+
+                <!-- Blog Card 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden rounded-[20px] mb-6">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Blog 3"
+                            class="w-full aspect-[4/3] object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors"></div>
+                        <div
+                            class="absolute bottom-0 left-0 bg-brand-red text-white px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-tr-xl">
+                            19 FEB
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-gray-500 font-medium mb-3">
+                        <span class="flex items-center gap-1.5 hover:text-brand-red transition-colors">
+                            <i class="fa-solid fa-user text-brand-red"></i> Erina Zu
+                        </span>
+                        <span class="flex items-center gap-1.5 hover:text-brand-red transition-colors">
+                            <i class="fa-solid fa-comments text-brand-red"></i> No Comment
+                        </span>
+                    </div>
+                    <h3
+                        class="text-xl font-bold text-brand-dark mb-4 group-hover:text-brand-red transition-colors leading-snug">
+                        Choosing a Reliable Real Estate Agent. What You Need to Know
+                    </h3>
+                    <button
+                        class="px-6 py-2.5 rounded-full border border-gray-200 text-xs font-bold text-brand-dark group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all">
+                        Read More
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-20 pb-10 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5 pointer-events-none">
+             <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5"/>
+                </pattern>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+             </svg>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div>
+                     <a href="#" class="flex items-center gap-3 mb-6">
+                        <div class="relative w-8 h-8 flex flex-col justify-end pb-0.5">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 30V12M12 30V8M18 30V4M24 30V15" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+                                <path d="M4 30H28" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+                                <path d="M4 12C4 12 12 5 24 12" stroke="#FF4530" stroke-width="2.5" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="flex flex-col">
+                            <h1 class="text-xl font-extrabold tracking-tight text-white leading-none">ELITE</h1>
+                            <p class="text-[8px] text-gray-400 uppercase tracking-widest font-semibold ml-0.5">Real Estate Solution</p>
+                        </div>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Discover your dream home with Elite Real Estate. We provide luxury properties and expert advice to help you make the best decision.
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red transition-colors text-white">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red transition-colors text-white">
+                            <i class="fa-brands fa-twitter text-sm"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red transition-colors text-white">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-red transition-colors text-white">
+                            <i class="fa-brands fa-linkedin-in text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-brand-red transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-brand-red"></i> About Us</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-brand-red"></i> Property</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-brand-red"></i> Agents</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-brand-red"></i> Blog & News</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs text-brand-red"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Contact Info</h3>
+                    <ul class="space-y-6 text-sm text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-brand-red mt-1"></i>
+                            <span>1234 Street Name, City Name,<br>United States</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-brand-red"></i>
+                            <span>+00 (123) 456 789 00</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-regular fa-envelope text-brand-red"></i>
+                            <span>info@example.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Newsletter</h3>
+                    <p class="text-gray-400 text-sm mb-6">Subscribe to our newsletter to get the latest updates and offers.</p>
+                    <form onsubmit="event.preventDefault();" class="relative">
+                        <input type="email" placeholder="Email Address" class="w-full bg-white/5 border border-white/10 rounded-full px-6 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-red transition-colors">
+                        <button type="submit" class="absolute right-1 top-1 w-10 h-10 bg-brand-red rounded-full flex items-center justify-center text-white hover:bg-orange-600 transition-colors shadow-lg">
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 Elite Real Estate. All Rights Reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay"
+        class="fixed inset-0 bg-black/50 z-40 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Mobile Menu Sidebar (Full Screen) -->
+    <div id="mobile-menu-sidebar"
+        class="fixed inset-0 bg-white z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Menu Header -->
+        <div class="p-6 md:p-10 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex flex-col">
+                <h1 class="text-2xl font-extrabold tracking-tight text-brand-dark leading-none">ELITE</h1>
+                <p class="text-[8px] text-gray-500 uppercase tracking-widest font-semibold ml-0.5">Real Estate Solution
+                </p>
+            </div>
+
+            <!-- Close Button -->
+            <button id="close-mobile-menu"
+                class="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center text-brand-dark hover:bg-brand-red hover:text-white transition-all duration-300 cursor-pointer shadow-sm group">
+                <i class="fa-solid fa-xmark text-xl group-hover:rotate-90 transition-transform duration-300"></i>
+            </button>
+        </div>
+
+        <!-- Menu Links -->
+        <nav class="flex-1 flex flex-col items-center gap-6 p-6 overflow-y-auto">
+            <a href="index.html"
+                class="text-3xl md:text-5xl font-extrabold text-brand-dark hover:text-brand-red transition-colors relative group">
+                Home
+                <span
+                    class="absolute -bottom-2 left-0 w-0 h-1 bg-brand-red transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="#"
+                class="text-3xl md:text-5xl font-extrabold text-brand-dark hover:text-brand-red transition-colors relative group">
+                Properties
+                <span
+                    class="absolute -bottom-2 left-0 w-0 h-1 bg-brand-red transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="#"
+                class="text-3xl md:text-5xl font-extrabold text-brand-dark hover:text-brand-red transition-colors relative group">
+                Agents
+                <span
+                    class="absolute -bottom-2 left-0 w-0 h-1 bg-brand-red transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="about.html"
+                class="text-3xl md:text-5xl font-extrabold text-brand-dark hover:text-brand-red transition-colors relative group">
+                Pages
+                <span
+                    class="absolute -bottom-2 left-0 w-0 h-1 bg-brand-red transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="#"
+                class="text-3xl md:text-5xl font-extrabold text-brand-dark hover:text-brand-red transition-colors relative group">
+                Blogs
+                <span
+                    class="absolute -bottom-2 left-0 w-0 h-1 bg-brand-red transition-all duration-300 group-hover:w-full"></span>
+            </a>
+            <a href="contact.html"
+                class="text-3xl md:text-5xl font-extrabold text-brand-dark hover:text-brand-red transition-colors relative group">
+                Contact
+                <span
+                    class="absolute -bottom-2 left-0 w-0 h-1 bg-brand-red transition-all duration-300 group-hover:w-full"></span>
+            </a>
+        </nav>
+
+        <!-- Menu Footer -->
+        <div
+            class="p-8 border-t border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6 bg-gray-50/50">
+            <div class="flex items-center gap-6 text-gray-400">
+                <a href="#" class="hover:text-brand-red hover:scale-110 transition-all cursor-pointer"><i
+                        class="fa-brands fa-facebook-f text-xl"></i></a>
+                <a href="#" class="hover:text-brand-red hover:scale-110 transition-all cursor-pointer"><i
+                        class="fa-brands fa-twitter text-xl"></i></a>
+                <a href="#" class="hover:text-brand-red hover:scale-110 transition-all cursor-pointer"><i
+                        class="fa-brands fa-instagram text-xl"></i></a>
+                <a href="#" class="hover:text-brand-red hover:scale-110 transition-all cursor-pointer"><i
+                        class="fa-brands fa-linkedin-in text-xl"></i></a>
+            </div>
+
+            <button onclick="alert('Add Listing functionality would open here.')"
+                class="px-8 py-3 rounded-full bg-brand-red text-white font-bold shadow-lg shadow-brand-red/30 hover:bg-orange-600 transition-colors cursor-pointer flex items-center gap-2">
+                <i class="fa-regular fa-building"></i> Add Listing
+            </button>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center">
+        <div id="video-overlay"
+            class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity duration-300 opacity-0 cursor-pointer">
+        </div>
+        <div class="relative w-full max-w-4xl aspect-video bg-black rounded-xl shadow-2xl z-10 scale-95 opacity-0 transition-all duration-300 transform"
+            id="video-content">
+            <button id="close-video"
+                class="absolute -top-12 right-0 text-white text-xl hover:text-brand-red transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark"></i> Close
+            </button>
+            <iframe class="w-full h-full rounded-xl" src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=ad7y8z"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+        </div>
+    </div>
+
+
+    <script>
+        // --- Mobile Menu Logic ---
+        const mobileMenuBtn = document.querySelector('.fa-bars-staggered').parentElement;
+        const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
+        const mobileMenuSidebar = document.getElementById('mobile-menu-sidebar');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+        function openMenu() {
+            mobileMenuOverlay.classList.remove('hidden');
+            setTimeout(() => {
+                mobileMenuOverlay.classList.remove('opacity-0');
+                mobileMenuSidebar.classList.remove('translate-x-full');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobileMenuOverlay.classList.add('opacity-0');
+            mobileMenuSidebar.classList.add('translate-x-full');
+            setTimeout(() => {
+                mobileMenuOverlay.classList.add('hidden');
+            }, 300);
+            document.body.style.overflow = '';
+        }
+
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMenu);
+        if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', closeMenu);
+        if (mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', closeMenu);
+
+        // --- Scroll Indicator Logic ---
+        const scrollIndicator = document.querySelector('.animate-bounce');
+        if (scrollIndicator) {
+            scrollIndicator.addEventListener('click', () => {
+                window.scrollTo({
+                    top: window.innerHeight,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // --- Search Button Logic ---
+        const searchBtn = document.querySelector('.bg-brand-red.hover\\:bg-orange-600'); // Hero search button
+        if (searchBtn) {
+            searchBtn.addEventListener('click', function () {
+                // Animation feedback
+                this.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Searching...</span>';
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i><span>Search</span>';
+                    alert('Search functionality would trigger here. Navigating to results...');
+                }, 1000);
+            });
+        }
+
+        // --- Category Cards Hover Effect (Simple Scale) ---
+        // Already handled by Tailwind classes (group-hover:scale, etc.)
+
+        // --- Featured Properties Filter Logic ---
+        const filterButtons = document.querySelectorAll('.flex.flex-wrap.gap-2 button');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function () {
+                // Remove active classes from all
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-black', 'text-white', 'shadow-lg');
+                    b.classList.add('bg-white', 'text-brand-dark', 'border', 'border-gray-200');
+                });
+
+                // Add active classes to clicked
+                this.classList.remove('bg-white', 'text-brand-dark', 'border', 'border-gray-200');
+                this.classList.add('bg-black', 'text-white', 'shadow-lg');
+
+                // Simulation of filtering (just shuffle or animate cards)
+                const cards = document.querySelectorAll('.grid.grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4 .group');
+                cards.forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'scale(1)';
+                    }, 300);
+                });
+            });
+        });
+
+        // --- Video Modal Logic ---
+        const playButton = document.querySelector('.fa-play') ? document.querySelector('.fa-play').parentElement : null;
+        const videoModal = document.getElementById('video-modal');
+        const videoOverlay = document.getElementById('video-overlay');
+        const videoContent = document.getElementById('video-content');
+        const closeVideoBtn = document.getElementById('close-video');
+
+        function openVideo() {
+            if (!videoModal) return;
+            videoModal.classList.remove('hidden');
+            setTimeout(() => {
+                videoOverlay.classList.remove('opacity-0');
+                videoContent.classList.remove('scale-95', 'opacity-0');
+            }, 10);
+        }
+
+        function closeVideo() {
+            if (!videoModal) return;
+            videoOverlay.classList.add('opacity-0');
+            videoContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                videoModal.classList.add('hidden');
+                // Stop video by resetting src
+                const iframe = videoContent.querySelector('iframe');
+                if (iframe) {
+                    const src = iframe.src;
+                    iframe.src = src;
+                }
+            }, 300);
+        }
+
+        if (playButton) playButton.addEventListener('click', openVideo);
+        if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeVideo);
+        if (videoOverlay) videoOverlay.addEventListener('click', closeVideo);
+
+        // --- FAQ Accordion Logic ---
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('.fa-plus, .fa-minus');
+            const isExpanded = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+            // Close all other items
+            document.querySelectorAll('.faq-content').forEach(c => {
+                if (c !== content) {
+                    c.style.maxHeight = '0px';
+                    c.style.opacity = '0';
+                    const btn = c.previousElementSibling;
+                    const ic = btn.querySelector('.fa-minus');
+                    if (ic) {
+                        ic.classList.remove('fa-minus');
+                        ic.classList.add('fa-plus');
+                        ic.classList.add('text-gray-400');
+                        ic.classList.remove('text-brand-dark');
+                    }
+                }
+            });
+
+            if (isExpanded) {
+                // Close clicked item
+                content.style.maxHeight = '0px';
+                content.style.opacity = '0';
+                if (icon) {
+                    icon.classList.remove('fa-minus', 'text-brand-dark');
+                    icon.classList.add('fa-plus', 'text-gray-400');
+                }
+            } else {
+                // Open clicked item
+                content.style.maxHeight = content.scrollHeight + 'px';
+                content.style.opacity = '1';
+                if (icon) {
+                    icon.classList.remove('fa-plus', 'text-gray-400');
+                    icon.classList.add('fa-minus', 'text-brand-dark');
+                }
+            }
+        }
+
+
+    </script>
+</body>
+
+
+</html>
